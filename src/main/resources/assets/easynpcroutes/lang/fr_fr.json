@@ -1,0 +1,37 @@
+{
+  "item.easynpcroutes.route_tool": "Outil d'itinéraire",
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "Boucle",
+  "easynpcroutes.mode.ping_pong": "Aller-retour",
+  "easynpcroutes.mode.once": "Une fois",
+
+  "easynpcroutes.menu.title": "Itinéraire du PNJ",
+  "easynpcroutes.menu.mode": "Mode : %s",
+  "easynpcroutes.menu.points": "Points : %s",
+  "easynpcroutes.menu.running": "(en cours)",
+  "easynpcroutes.menu.need_two": "(≥2 requis)",
+  "easynpcroutes.menu.insert": "insertion : %s",
+  "easynpcroutes.menu.insert_end": "à la fin",
+  "easynpcroutes.menu.insert_after": "après #%s",
+  "easynpcroutes.menu.hint_place": "Placez des points : clic droit sur les blocs",
+  "easynpcroutes.menu.here": "Ici",
+  "easynpcroutes.menu.delete": "Suppr",
+  "easynpcroutes.menu.to_end": "À la fin",
+  "easynpcroutes.menu.stop": "Stop",
+  "easynpcroutes.menu.close": "Fermer",
+  "easynpcroutes.menu.scroll": "molette",
+  "easynpcroutes.unit.seconds": "s",
+
+  "easynpcroutes.msg.not_easynpc": "§ePas un EasyNPC.",
+  "easynpcroutes.msg.editing": "§aÉdition de l'itinéraire — clic droit sur les blocs pour ajouter des points",
+  "easynpcroutes.msg.no_npc": "§eClic droit sur un PNJ avec l'outil d'abord",
+  "easynpcroutes.msg.point_added": "§bPoint %s ajouté",
+  "easynpcroutes.msg.point_removed": "§cPoint supprimé",
+  "easynpcroutes.msg.no_point_near": "§7Aucun point d'itinéraire à proximité",
+
+  "easynpcroutes.tooltip.npc": "§7Clic droit EasyNPC — §fchoisir le PNJ et ouvrir le menu",
+  "easynpcroutes.tooltip.add": "§7Clic droit bloc — ajouter un point à l'itinéraire",
+  "easynpcroutes.tooltip.del": "§7Clic gauche bloc — supprimer le point le plus proche",
+  "easynpcroutes.tooltip.note": "§8Pauses/mode — dans le menu · vitesse — dans les attributs du PNJ"
+}

@@ -20,11 +20,9 @@ import org.resonaresmp.easynpcroutes.net.RouteView;
 
 import java.util.List;
 
-/**
- * Draws routes in the world while the Route Tool is held: the A* path the NPC walks, a dim outline
- * through the waypoints, a chunky node marker at each point (ground cross + floating cube + beam),
- * and a billboarded {@code #N} id label above each point. Each NPC's route uses its own colour.
- */
+// Draws routes in the world while the Route Tool is held: the path the NPC is walking, a dim outline
+// through the waypoints, a chunky marker at each point (ground cross + floating cube + beam) and a
+// billboarded #N label above it. Each NPC's route gets its own colour.
 @Mod.EventBusSubscriber(modid = EasyNpcRoutes.MODID, value = Dist.CLIENT)
 public final class RouteRenderer {
 
@@ -83,7 +81,7 @@ public final class RouteRenderer {
         for (int i = 0; i + 1 < v.waypoints.size(); i++) {
             line(pose, vc, v.waypoints.get(i).add(0, 0.05, 0), v.waypoints.get(i + 1).add(0, 0.05, 0), dim);
         }
-        // The actual A* path the NPC walks (bright, lifted so it reads above the ground).
+        // The path the NPC is actually walking (bright, lifted a bit above the ground).
         for (int i = 0; i + 1 < v.path.size(); i++) {
             line(pose, vc, v.path.get(i).add(0, 0.18, 0), v.path.get(i + 1).add(0, 0.18, 0), bright);
         }

@@ -1,0 +1,37 @@
+{
+  "item.easynpcroutes.route_tool": "Routen-Werkzeug",
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "Schleife",
+  "easynpcroutes.mode.ping_pong": "Hin und zurück",
+  "easynpcroutes.mode.once": "Einmal",
+
+  "easynpcroutes.menu.title": "NPC-Route",
+  "easynpcroutes.menu.mode": "Modus: %s",
+  "easynpcroutes.menu.points": "Punkte: %s",
+  "easynpcroutes.menu.running": "(läuft)",
+  "easynpcroutes.menu.need_two": "(min. 2 nötig)",
+  "easynpcroutes.menu.insert": "Einfügen: %s",
+  "easynpcroutes.menu.insert_end": "ans Ende",
+  "easynpcroutes.menu.insert_after": "nach #%s",
+  "easynpcroutes.menu.hint_place": "Punkte setzen: Rechtsklick auf Blöcke",
+  "easynpcroutes.menu.here": "Hier",
+  "easynpcroutes.menu.delete": "Lö",
+  "easynpcroutes.menu.to_end": "Ans Ende",
+  "easynpcroutes.menu.stop": "Stopp",
+  "easynpcroutes.menu.close": "Schließen",
+  "easynpcroutes.menu.scroll": "Scrollen",
+  "easynpcroutes.unit.seconds": "s",
+
+  "easynpcroutes.msg.not_easynpc": "§eKein EasyNPC.",
+  "easynpcroutes.msg.editing": "§aRoute bearbeiten — Rechtsklick auf Blöcke für Punkte",
+  "easynpcroutes.msg.no_npc": "§eErst einen NPC mit dem Werkzeug anklicken",
+  "easynpcroutes.msg.point_added": "§bPunkt %s hinzugefügt",
+  "easynpcroutes.msg.point_removed": "§cPunkt entfernt",
+  "easynpcroutes.msg.no_point_near": "§7Kein Routenpunkt in der Nähe",
+
+  "easynpcroutes.tooltip.npc": "§7RMT EasyNPC — §fNPC wählen und Menü öffnen",
+  "easynpcroutes.tooltip.add": "§7RMT Block — Punkt zur Route hinzufügen",
+  "easynpcroutes.tooltip.del": "§7LMT Block — nächsten Punkt entfernen",
+  "easynpcroutes.tooltip.note": "§8Pausen/Modus — im Menü · Tempo — in NPC-Attributen"
+}

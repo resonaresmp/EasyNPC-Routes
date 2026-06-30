@@ -5,36 +5,29 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * A render-ready snapshot of one route, sent to clients. {@code id} is the NPC's UUID for an
- * assigned route, or {@code null} for the route a player is currently building.
- */
+// A render-ready snapshot of one route, sent to clients. id is the NPC's UUID.
 public class RouteView {
 
     public final UUID id;
-    public final int color;          // ARGB
-    public final int targetIndex;    // current waypoint the NPC heads to (-1 while editing)
-    public final int mode;           // RouteMode ordinal (0 while editing)
-    public final float speed;
-    public final int pauseSeconds;       // representative pause (kept for compatibility)
+    public final int color;            // ARGB
+    public final int targetIndex;      // waypoint the NPC is heading to
+    public final int mode;             // RouteMode ordinal
     public final List<Vec3> waypoints;
-    public final List<Integer> pauses;   // per-waypoint pause in seconds (parallel to waypoints)
-    public final List<Vec3> path;        // the actual A* path being walked (may be empty)
+    public final List<Integer> pauses; // per-waypoint pause in seconds, parallel to waypoints
+    public final List<Vec3> path;      // the path being walked (may be empty)
 
-    public RouteView(UUID id, int color, int targetIndex, int mode, float speed, int pauseSeconds,
+    public RouteView(UUID id, int color, int targetIndex, int mode,
                      List<Vec3> waypoints, List<Integer> pauses, List<Vec3> path) {
         this.id = id;
         this.color = color;
         this.targetIndex = targetIndex;
         this.mode = mode;
-        this.speed = speed;
-        this.pauseSeconds = pauseSeconds;
         this.waypoints = waypoints;
         this.pauses = pauses;
         this.path = path;
     }
 
-    /** A bright, stable colour derived from a UUID (so each NPC's path is visually distinct). */
+    // A bright, stable colour from the UUID hash, so each NPC's route looks distinct.
     public static int colorFor(UUID uuid) {
         float hue = ((uuid.hashCode() >>> 8) & 0xFFFF) / 65535.0f;
         return 0xFF000000 | (hsbToRgb(hue, 0.85f, 1.0f) & 0xFFFFFF);

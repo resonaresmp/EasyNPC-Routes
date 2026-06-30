@@ -1,4 +1,37 @@
 {
   "item.easynpcroutes.route_tool": "Route Tool",
-  "itemGroup.easynpcroutes.main": "EasyNPC: Routes"
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "Loop",
+  "easynpcroutes.mode.ping_pong": "Back & forth",
+  "easynpcroutes.mode.once": "Once",
+
+  "easynpcroutes.menu.title": "NPC Route",
+  "easynpcroutes.menu.mode": "Mode: %s",
+  "easynpcroutes.menu.points": "Points: %s",
+  "easynpcroutes.menu.running": "(running)",
+  "easynpcroutes.menu.need_two": "(need ≥2)",
+  "easynpcroutes.menu.insert": "insert: %s",
+  "easynpcroutes.menu.insert_end": "at end",
+  "easynpcroutes.menu.insert_after": "after #%s",
+  "easynpcroutes.menu.hint_place": "Place points: right-click blocks",
+  "easynpcroutes.menu.here": "Here",
+  "easynpcroutes.menu.delete": "Del",
+  "easynpcroutes.menu.to_end": "To end",
+  "easynpcroutes.menu.stop": "Stop",
+  "easynpcroutes.menu.close": "Close",
+  "easynpcroutes.menu.scroll": "scroll",
+  "easynpcroutes.unit.seconds": "s",
+
+  "easynpcroutes.msg.not_easynpc": "§eNot an EasyNPC.",
+  "easynpcroutes.msg.editing": "§aEditing route — right-click blocks to add points",
+  "easynpcroutes.msg.no_npc": "§eRight-click an NPC with the tool first",
+  "easynpcroutes.msg.point_added": "§bPoint %s added",
+  "easynpcroutes.msg.point_removed": "§cPoint removed",
+  "easynpcroutes.msg.no_point_near": "§7No route point nearby",
+
+  "easynpcroutes.tooltip.npc": "§7RMB EasyNPC — §fpick NPC and open menu",
+  "easynpcroutes.tooltip.add": "§7RMB block — add a point to the route",
+  "easynpcroutes.tooltip.del": "§7LMB block — remove the nearest point",
+  "easynpcroutes.tooltip.note": "§8Pauses/mode — in the menu · speed — in NPC attributes"
 }

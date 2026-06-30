@@ -14,11 +14,9 @@ import org.slf4j.Logger;
 
 import java.util.Set;
 
-/**
- * EasyNPC Routes — an addon for EasyNPC (Bd-EasyNPC) adding a route/path system: drop waypoints,
- * assign them to an NPC, and it walks them with a custom A* pathfinder, chunk-loading the area it
- * travels through. Routes render as in-world lines while the Route Tool is held.
- */
+// EasyNPC: Routes — an EasyNPC add-on with a route system: drop waypoints, assign them to an NPC,
+// and it walks the route, keeping the chunks it travels through loaded. Routes draw in the world
+// while the Route Tool is held. Mod entry point: registers the item, the network and the events.
 @Mod(EasyNpcRoutes.MODID)
 public class EasyNpcRoutes {
 
@@ -34,9 +32,9 @@ public class EasyNpcRoutes {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         RouteNetwork.register();
+        // On world load, drop any forced-chunk tickets left from a previous session; the route
+        // runners re-add the ones they still need.
         event.enqueueWork(() ->
-                // Drop any forced-chunk tickets left over from a previous session on load; the route
-                // runners re-establish them as they tick, so nothing leaks.
                 ForgeChunkManager.setForcedChunkLoadingCallback(MODID, (level, helper) ->
                         Set.copyOf(helper.getEntityTickets().keySet()).forEach(helper::removeAllTickets)));
     }

@@ -7,12 +7,11 @@ import net.minecraft.nbt.Tag;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A route definition: an ordered list of waypoints plus a traversal mode. */
+// A route definition: the ordered waypoints plus how the NPC traverses them.
 public class Route {
 
     public final List<Waypoint> waypoints;
     public RouteMode mode;
-    public float speed = 1.0f;
 
     public Route(List<Waypoint> waypoints, RouteMode mode) {
         this.waypoints = new ArrayList<>(waypoints);
@@ -23,13 +22,6 @@ public class Route {
         return waypoints.size();
     }
 
-    /** Sets the pause (ticks) on every waypoint. */
-    public void setAllPauses(int pauseTicks) {
-        for (int i = 0; i < waypoints.size(); i++) {
-            waypoints.set(i, new Waypoint(waypoints.get(i).pos, pauseTicks));
-        }
-    }
-
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         ListTag list = new ListTag();
@@ -38,7 +30,6 @@ public class Route {
         }
         tag.put("waypoints", list);
         tag.putString("mode", mode.name());
-        tag.putFloat("speed", speed);
         return tag;
     }
 
@@ -54,10 +45,6 @@ public class Route {
         } catch (IllegalArgumentException e) {
             mode = RouteMode.LOOP;
         }
-        Route route = new Route(wps, mode);
-        if (tag.contains("speed")) {
-            route.speed = tag.getFloat("speed");
-        }
-        return route;
+        return new Route(wps, mode);
     }
 }

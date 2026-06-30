@@ -10,7 +10,7 @@ import org.resonaresmp.easynpcroutes.route.RouteManager;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/** Client → server: an action from the route configuration screen. */
+// Client -> server: an action from the route menu.
 public class RouteActionPacket {
 
     public enum Action {
@@ -19,7 +19,7 @@ public class RouteActionPacket {
 
     public final UUID npc;
     public final Action action;
-    public final int value;   // SET_SPEED: speed*100; SET_PAUSE/SET_WP_PAUSE: seconds; DELETE_WP: index
+    public final int value;   // SET_WP_PAUSE: seconds; DELETE_WP: index; SET_INSERT_AFTER: index
     public final int value2;  // SET_WP_PAUSE: waypoint index; otherwise unused
 
     public RouteActionPacket(UUID npc, Action action, int value) {

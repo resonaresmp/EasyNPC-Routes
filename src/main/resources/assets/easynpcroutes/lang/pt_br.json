@@ -1,0 +1,37 @@
+{
+  "item.easynpcroutes.route_tool": "Ferramenta de Rotas",
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "Loop",
+  "easynpcroutes.mode.ping_pong": "Ida e volta",
+  "easynpcroutes.mode.once": "Uma vez",
+
+  "easynpcroutes.menu.title": "Rota do NPC",
+  "easynpcroutes.menu.mode": "Modo: %s",
+  "easynpcroutes.menu.points": "Pontos: %s",
+  "easynpcroutes.menu.running": "(andando)",
+  "easynpcroutes.menu.need_two": "(precisa de ≥2)",
+  "easynpcroutes.menu.insert": "inserção: %s",
+  "easynpcroutes.menu.insert_end": "no fim",
+  "easynpcroutes.menu.insert_after": "após #%s",
+  "easynpcroutes.menu.hint_place": "Coloque pontos: clique direito nos blocos",
+  "easynpcroutes.menu.here": "Aqui",
+  "easynpcroutes.menu.delete": "Exc",
+  "easynpcroutes.menu.to_end": "No fim",
+  "easynpcroutes.menu.stop": "Parar",
+  "easynpcroutes.menu.close": "Fechar",
+  "easynpcroutes.menu.scroll": "roda",
+  "easynpcroutes.unit.seconds": "s",
+
+  "easynpcroutes.msg.not_easynpc": "§eNão é um EasyNPC.",
+  "easynpcroutes.msg.editing": "§aEditando rota — clique direito nos blocos para adicionar pontos",
+  "easynpcroutes.msg.no_npc": "§ePrimeiro clique direito em um NPC com a ferramenta",
+  "easynpcroutes.msg.point_added": "§bPonto %s adicionado",
+  "easynpcroutes.msg.point_removed": "§cPonto removido",
+  "easynpcroutes.msg.no_point_near": "§7Nenhum ponto de rota por perto",
+
+  "easynpcroutes.tooltip.npc": "§7BD EasyNPC — §fescolher NPC e abrir menu",
+  "easynpcroutes.tooltip.add": "§7BD bloco — adicionar ponto à rota",
+  "easynpcroutes.tooltip.del": "§7BE bloco — remover o ponto mais próximo",
+  "easynpcroutes.tooltip.note": "§8Pausas/modo — no menu · velocidade — nos atributos do NPC"
+}

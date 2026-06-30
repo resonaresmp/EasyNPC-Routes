@@ -3,37 +3,30 @@ package org.resonaresmp.easynpcroutes.route;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.resonaresmp.easynpcroutes.chunk.NpcChunkLoader;
-import org.resonaresmp.easynpcroutes.pathfinding.AStar;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Runtime walking state for one NPC following a {@link Route}: tracks the current waypoint, pause
- * timers and ping-pong direction, and drives the mob.
- *
- * <p>Movement runs through the mob's own {@link net.minecraft.world.entity.ai.navigation.PathNavigation}
- * (which reliably walks EasyNPC mobs the full distance to a target and is re-issued as the NPC
- * advances). The custom {@link AStar} path is computed only for the route line drawn to clients; walk
- * speed comes from the NPC's EasyNPC movement-speed attribute.</p>
- */
+// Walking state for one NPC on a Route: current waypoint, pause timer, ping-pong direction. Drives
+// the mob through its own navigation; mirrors that navigation's path for the client route line.
 public class RouteRunner {
 
-    private static final int MAX_PATH_NODES = 1200;
     private static final int REISSUE_INTERVAL = 20;   // ticks between re-issuing the move order
-    private static final double REACH = 0.7;          // stand this close before counting arrived
-    private static final double REACH_GIVEUP = 1.3;   // if navigation can't get closer, accept here
+    private static final double REACH = 0.7;          // distance that counts as "arrived"
+    private static final double REACH_GIVEUP = 1.3;   // accept arrival here once navigation can't get closer
     private static final double SPEED = 1.0;          // navigation speed modifier (× the NPC's attribute)
 
     public final Route route;
     private int waypointIndex = 0;
     private int direction = 1;          // ping-pong direction
-    private boolean finished = false;   // ONCE mode reached the end
+    private boolean finished = false;   // ONCE reached the end
 
-    private List<Vec3> path = List.of(); // A* path, only for the client route line
+    private List<Vec3> path = List.of(); // mirror of the navigation path, for the client route line
     private int pauseTimer = 0;
     private int reissueTimer = 0;
 
@@ -60,7 +53,7 @@ public class RouteRunner {
     public void tick(PathfinderMob mob, ServerLevel level, UUID npcUuid) {
         NpcChunkLoader.get().update(level, npcUuid, mob.chunkPosition());
 
-        // ONCE finishes at the last point; switching to another mode must resume the NPC.
+        // Switching away from ONCE clears the finished flag and resumes walking.
         if (finished && route.mode != RouteMode.ONCE) {
             finished = false;
         }
@@ -77,8 +70,7 @@ public class RouteRunner {
         Vec3 target = route.waypoints.get(idx).pos;
         double d2 = mob.position().distanceToSqr(target);
 
-        // Arrived if we're standing on the point, or the navigation has finished and simply can't
-        // get any closer (it stopped a block short at the nearest reachable node).
+        // Arrived: standing on the point, or navigation finished and can't get any closer.
         boolean arrived = d2 <= REACH * REACH
                 || (mob.getNavigation().isDone() && d2 <= REACH_GIVEUP * REACH_GIVEUP);
         if (arrived) {
@@ -90,15 +82,12 @@ public class RouteRunner {
             return;
         }
 
-        // (Re)issue the move order when navigation finished its leg, periodically, or when stuck.
-        // The navigation computes and walks the full path; we just keep it pointed at the waypoint.
+        // Re-issue the move order when navigation finished its leg, periodically, or when stuck.
         reissueTimer--;
         if (mob.getNavigation().isDone() || reissueTimer <= 0) {
             reissueTimer = REISSUE_INTERVAL;
             BlockPos goal = BlockPos.containing(target.x, target.y, target.z);
-            // accuracy 0 = walk onto the exact block (vanilla moveTo(x,y,z) uses accuracy 1, which
-            // is why the NPC stopped a block short). Fall back to a looser path if the exact one
-            // can't be found, so it still heads toward the point.
+            // accuracy 0 = walk onto the exact block; fall back to a looser path, then a plain moveTo.
             Path navPath = mob.getNavigation().createPath(goal, 0);
             if (navPath == null) {
                 navPath = mob.getNavigation().createPath(goal, 1);
@@ -108,19 +97,31 @@ public class RouteRunner {
             } else {
                 mob.getNavigation().moveTo(target.x, target.y, target.z, SPEED);
             }
-            path = AStar.findPath(level, mob.blockPosition(), goal, MAX_PATH_NODES);
+            path = pathToVecs(mob.getNavigation().getPath());
         }
         handleStuck(mob);
     }
 
+    // Converts the navigation's current path into stand-on positions for the client to draw.
+    private static List<Vec3> pathToVecs(Path navPath) {
+        if (navPath == null) {
+            return List.of();
+        }
+        List<Vec3> list = new ArrayList<>(navPath.getNodeCount());
+        for (int i = 0; i < navPath.getNodeCount(); i++) {
+            Node n = navPath.getNode(i);
+            list.add(new Vec3(n.x + 0.5, n.y, n.z + 0.5));
+        }
+        return list;
+    }
+
+    // Watches for the NPC barely moving: nudges it after ~1.5s, skips the waypoint after ~4.5s.
     private void handleStuck(PathfinderMob mob) {
-        if (mob.position().distanceToSqr(lastPos) < 0.0016) { // barely moved (~0.04 block)
+        if (mob.position().distanceToSqr(lastPos) < 0.0016) {
             stuckTicks++;
             if (stuckTicks == 30) {
-                reissueTimer = 0; // first response: re-issue the move order
+                reissueTimer = 0;
             } else if (stuckTicks > 90) {
-                // Still stuck after ~4.5s — give up on this waypoint and head to the next one so the
-                // route keeps flowing instead of freezing on an unreachable point.
                 stuckTicks = 0;
                 mob.getNavigation().stop();
                 advanceWaypoint();
@@ -133,6 +134,7 @@ public class RouteRunner {
         lastPos = mob.position();
     }
 
+    // Moves waypointIndex to the next point according to the mode.
     private void advanceWaypoint() {
         int size = route.size();
         if (size <= 1) {

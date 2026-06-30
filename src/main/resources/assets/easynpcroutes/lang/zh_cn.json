@@ -1,0 +1,37 @@
+{
+  "item.easynpcroutes.route_tool": "路线工具",
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "循环",
+  "easynpcroutes.mode.ping_pong": "往返",
+  "easynpcroutes.mode.once": "单次",
+
+  "easynpcroutes.menu.title": "NPC 路线",
+  "easynpcroutes.menu.mode": "模式：%s",
+  "easynpcroutes.menu.points": "点数：%s",
+  "easynpcroutes.menu.running": "（运行中）",
+  "easynpcroutes.menu.need_two": "（需要 ≥2）",
+  "easynpcroutes.menu.insert": "插入：%s",
+  "easynpcroutes.menu.insert_end": "末尾",
+  "easynpcroutes.menu.insert_after": "在 #%s 之后",
+  "easynpcroutes.menu.hint_place": "放置点：右键点击方块",
+  "easynpcroutes.menu.here": "此处",
+  "easynpcroutes.menu.delete": "删",
+  "easynpcroutes.menu.to_end": "到末尾",
+  "easynpcroutes.menu.stop": "停止",
+  "easynpcroutes.menu.close": "关闭",
+  "easynpcroutes.menu.scroll": "滚轮",
+  "easynpcroutes.unit.seconds": "秒",
+
+  "easynpcroutes.msg.not_easynpc": "§e不是 EasyNPC。",
+  "easynpcroutes.msg.editing": "§a正在编辑路线 — 右键点击方块以添加点",
+  "easynpcroutes.msg.no_npc": "§e请先用工具右键点击 NPC",
+  "easynpcroutes.msg.point_added": "§b已添加点 %s",
+  "easynpcroutes.msg.point_removed": "§c已移除点",
+  "easynpcroutes.msg.no_point_near": "§7附近没有路线点",
+
+  "easynpcroutes.tooltip.npc": "§7右键 EasyNPC — §f选择 NPC 并打开菜单",
+  "easynpcroutes.tooltip.add": "§7右键方块 — 向路线添加点",
+  "easynpcroutes.tooltip.del": "§7左键方块 — 移除最近的点",
+  "easynpcroutes.tooltip.note": "§8暂停/模式 — 在菜单中 · 速度 — 在 NPC 属性中"
+}

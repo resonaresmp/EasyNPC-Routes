@@ -11,13 +11,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Force-loads a square of chunks around each walking NPC so it can travel through (and path inside)
- * otherwise-unloaded chunks. Chunks follow the NPC: new ones are loaded, stale ones released.
- */
+// Keeps a square of chunks force-loaded around each walking NPC, following it as it moves: new
+// chunks loaded, ones left behind released.
 public final class NpcChunkLoader {
 
-    /** Half-size of the loaded square, in chunks (radius 2 => 5x5). */
+    // Half-size of the loaded square, in chunks (2 => 5x5).
     public static final int RADIUS = 2;
 
     private static final NpcChunkLoader INSTANCE = new NpcChunkLoader();
@@ -31,7 +29,7 @@ public final class NpcChunkLoader {
         return INSTANCE;
     }
 
-    /** Keeps a {@code RADIUS} square of chunks around {@code center} loaded for this NPC. */
+    // Force-loads the RADIUS square around center for this NPC and drops what's no longer in range.
     public void update(ServerLevel level, UUID npc, ChunkPos center) {
         Set<Long> desired = new HashSet<>();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
@@ -59,7 +57,7 @@ public final class NpcChunkLoader {
         });
     }
 
-    /** Releases every chunk forced for this NPC. */
+    // Releases every chunk forced for this NPC.
     public void release(ServerLevel level, UUID npc) {
         Set<Long> current = forced.remove(npc);
         if (current == null) {

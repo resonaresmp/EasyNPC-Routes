@@ -1,0 +1,37 @@
+{
+  "item.easynpcroutes.route_tool": "Інструмент маршрутів",
+  "itemGroup.easynpcroutes.main": "EasyNPC: Routes",
+
+  "easynpcroutes.mode.loop": "Петля",
+  "easynpcroutes.mode.ping_pong": "Туди-назад",
+  "easynpcroutes.mode.once": "Один раз",
+
+  "easynpcroutes.menu.title": "Маршрут NPC",
+  "easynpcroutes.menu.mode": "Режим: %s",
+  "easynpcroutes.menu.points": "Точок: %s",
+  "easynpcroutes.menu.running": "(йде)",
+  "easynpcroutes.menu.need_two": "(потрібно ≥2)",
+  "easynpcroutes.menu.insert": "вставка: %s",
+  "easynpcroutes.menu.insert_end": "в кінець",
+  "easynpcroutes.menu.insert_after": "після #%s",
+  "easynpcroutes.menu.hint_place": "Став точки: ПКМ по блоках",
+  "easynpcroutes.menu.here": "Тут",
+  "easynpcroutes.menu.delete": "Вид",
+  "easynpcroutes.menu.to_end": "У кінець",
+  "easynpcroutes.menu.stop": "Стоп",
+  "easynpcroutes.menu.close": "Закрити",
+  "easynpcroutes.menu.scroll": "колесо",
+  "easynpcroutes.unit.seconds": "с",
+
+  "easynpcroutes.msg.not_easynpc": "§eЦе не EasyNPC.",
+  "easynpcroutes.msg.editing": "§aРедагуєш маршрут — став точки ПКМ по блоках",
+  "easynpcroutes.msg.no_npc": "§eСпершу ПКМ паличкою по NPC",
+  "easynpcroutes.msg.point_added": "§bТочку %s додано",
+  "easynpcroutes.msg.point_removed": "§cТочку видалено",
+  "easynpcroutes.msg.no_point_near": "§7Поряд немає точки маршруту",
+
+  "easynpcroutes.tooltip.npc": "§7ПКМ EasyNPC — §fобрати NPC і відкрити меню",
+  "easynpcroutes.tooltip.add": "§7ПКМ блок — додати точку в маршрут",
+  "easynpcroutes.tooltip.del": "§7ЛКМ блок — видалити найближчу точку",
+  "easynpcroutes.tooltip.note": "§8Паузи/режим — у меню · швидкість — в атрибутах NPC"
+}

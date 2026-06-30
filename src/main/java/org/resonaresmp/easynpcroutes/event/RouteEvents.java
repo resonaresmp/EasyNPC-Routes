@@ -28,7 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Server-side glue: ticking, route sync to clients, waypoint deletion, persistence lifecycle. */
+// Server-side glue: ticks the routes, syncs them to nearby tool-holders, handles left-click delete,
+// and loads/unloads the persistent store with the world.
 public class RouteEvents {
 
     private static final int SYNC_INTERVAL = 8;
@@ -53,7 +54,7 @@ public class RouteEvents {
         List<RouteView> active = buildActiveViews();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (holdingTool(player)) {
-                RouteNetwork.sendTo(player, new RoutesSyncPacket(active, 0));
+                RouteNetwork.sendTo(player, new RoutesSyncPacket(active));
             }
         }
     }
@@ -62,11 +63,10 @@ public class RouteEvents {
         List<RouteView> list = new ArrayList<>();
         for (Map.Entry<UUID, RouteRunner> e : RouteManager.get().runners().entrySet()) {
             RouteRunner runner = e.getValue();
-            List<Vec3> wps = positions(runner.route.waypoints);
-            int pauseSec = runner.route.size() > 0 ? Math.round(runner.route.waypoints.get(0).pauseTicks / 20f) : 0;
             list.add(new RouteView(e.getKey(), RouteView.colorFor(e.getKey()),
-                    runner.waypointIndex(), runner.route.mode.ordinal(), runner.route.speed, pauseSec,
-                    wps, pauseSeconds(runner.route.waypoints), List.copyOf(runner.path())));
+                    runner.waypointIndex(), runner.route.mode.ordinal(),
+                    positions(runner.route.waypoints), pauseSeconds(runner.route.waypoints),
+                    List.copyOf(runner.path())));
         }
         return list;
     }
@@ -84,8 +84,8 @@ public class RouteEvents {
         BlockPos pos = event.getPos();
         Vec3 near = new Vec3(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
         boolean removed = RouteManager.get().removeNearestPoint(player, near, 1.7);
-        player.displayClientMessage(
-                Component.literal(removed ? "§cТочка удалена" : "§7Рядом нет точки маршрута"), true);
+        player.displayClientMessage(Component.translatable(
+                removed ? "easynpcroutes.msg.point_removed" : "easynpcroutes.msg.no_point_near"), true);
     }
 
     @SubscribeEvent
