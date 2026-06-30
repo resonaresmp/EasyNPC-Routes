@@ -60,6 +60,10 @@ public class RouteRunner {
     public void tick(PathfinderMob mob, ServerLevel level, UUID npcUuid) {
         NpcChunkLoader.get().update(level, npcUuid, mob.chunkPosition());
 
+        // ONCE finishes at the last point; switching to another mode must resume the NPC.
+        if (finished && route.mode != RouteMode.ONCE) {
+            finished = false;
+        }
         if (route.size() < 2 || finished) {
             return;
         }
