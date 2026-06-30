@@ -1,0 +1,34 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.settings/
+.metadata/
+bin/
+.classpath
+.project
+*.launch
+
+# Forge dev run directories
+run/
+runs/
+run-data/
+
+# Локальные jar-зависимости (EasyNPC и т.п.) — не выкладываем чужие моды в репозиторий.
+# Скачайте EasyNPC сами и положите jar сюда (см. README).
+libs/
+
+# Редакторские/инструментальные настройки
+.claude/
+.vscode/
+
+# Прочее
+*.log
